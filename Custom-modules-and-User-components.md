@@ -40,3 +40,10 @@ Each module contains its own description in the file "package.json":
 
 ## Module files
 The structure of any module looks like this:
+![](https://github.com/nwicode/nwicode_api/blob/main/Screenshot_3.png)
+
+form.php, icon.svg, inner.css, ionic.css, ionic.php, form.js - these files are needed only for components and modules used in the constructor.
+
+"app" - this directory is copied entirely into the ionic project. All files that are in this directory will be copied to the project and can be connected to it. Including the assets directory.
+
+"installs" - contains files for connecting files from the "app" folder to the project. This folder contains two files - installs.php
