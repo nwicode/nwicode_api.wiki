@@ -40,6 +40,7 @@ Each module contains its own description in the file "package.json":
 
 ## Module files
 The structure of any module looks like this:
+
 ![](https://github.com/nwicode/nwicode_api/blob/main/Screenshot_3.png)
 
 form.php, icon.svg, inner.css, ionic.css, ionic.php, form.js - these files are needed only for components and modules used in the constructor.
