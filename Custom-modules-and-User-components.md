@@ -1,4 +1,7 @@
-# Module structure
+# Modules and components
+Components and modules are of two types: system and visual. System modules placed in storage\components\modules\system path. Visual components (buttons, charts, lists etc) placed in storage\components\modules\visual
+
+## Module structure
 Each module contains its own description in the file "package.json":
 ```sh
 {
