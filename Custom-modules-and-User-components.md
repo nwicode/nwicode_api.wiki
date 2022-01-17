@@ -37,3 +37,6 @@ Each module contains its own description in the file "package.json":
 - release - Module last release date
 - run_command - These commands will be executed in the shell before building the application. Commands can deliver additional packets, write variable values, or perform other manipulations.
 - dependecies and devDependencies - Additional dependencies used by the module, which must be specified in package.json file.
+
+## Module files
+The structure of any module looks like this:
