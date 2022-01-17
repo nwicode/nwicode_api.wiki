@@ -1,0 +1,36 @@
+# Module structure
+Each module contains its own description in the file "package.json":
+```sh
+{
+    "name": "OneSignal PUSH",
+    "class": "OneSignalInstall",
+    "code": "02_onesignal_nwicode",
+    "type": "system",
+    "category": "modules",
+    "position": "footer",
+    "description": "OneSignal PUSH module",
+    "author": "NWICODE Team",
+    "email": "support@nwicode.com",
+    "version": "1.0.0",
+    "release": "11.12.2021",
+    "component": false,
+    "free_to_distribute": true,
+    "run_command": [
+      "npm install @capacitor-community/firebase-crashlytics"  
+    ],
+    "dependencies": [
+      "\"@ionic-native/onesignal\": \"^5.31.1\"",
+      "\"onesignal-cordova-plugin\": \"^3.0.1\""
+    ],
+	"devDependencies": []
+ }
+```
+- name - Module name
+- class - name of PHP class. This class is used to make and modify the sources during the installation and build process of the application.
+- code  - Unique code of the module in the system. Unique value.
+- type - system or visual. Module type. System modules - system, visual modules (which are used in the constructor) - visual.
+- category - Module category. The category is used to distribute visual components in the constructor. Category in constructor created automaticaly.
+- version - Module version
+- release - Module last release date
+- run_command - These commands will be executed in the shell before building the application. Commands can deliver additional packets, write variable values, or perform other manipulations.
+- dependecies and devDependencies - Additional dependencies used by the module, which must be specified in package.json file.
