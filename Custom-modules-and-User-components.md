@@ -55,4 +55,15 @@ This is the form that is shown in the component's settings on the canvas.
 
 The global variable component_data is available in this file. This is an associative array containing component parameters and data about the application and the current page.
 Fields present in component_data:
-`$component_data['app_id'] - application id`
+
+```sh
+$component_data['app_id'] - current application id
+$component_data['page_id'] - current page id (The page on which the component is used).
+$component_data['page_component_id'] - Component ID from application_page_components table (model App\Models\ApplicationPageComponent)
+$component_data['page_component_code'] - Component CODE from application_page_components table (model App\Models\ApplicationPageComponent)
+$component_data['application'] - current model App\Models\Application
+$component_data['page'] - current model App\Models\Application_Page
+$component_data['colors'] - colors, used in current application (this method from App\Models\Application)
+
+also $component_data contains all data from package.json
+```
