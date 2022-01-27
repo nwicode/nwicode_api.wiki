@@ -500,4 +500,4 @@ everything in this folder will be copied to /sources/app. Thus, if your module c
 
 ## Examples
 
-You can find some modules here [https://github.com/nwicode/nwicode_api/examples](https://github.com/nwicode/nwicode_api/examples)
+You can find some modules here [https://github.com/nwicode/nwicode_api/tree/main/examples/components](https://github.com/nwicode/nwicode_api/tree/main/examples/components)
