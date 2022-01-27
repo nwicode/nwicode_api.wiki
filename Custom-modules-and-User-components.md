@@ -452,4 +452,45 @@ $component_data['app.module.ts'] - adds his entries in app.module.ts
 $component_data['app.component.ts'] - adds his entries in app.component.ts
 $component_data['*.component.ts'] - adds his entries in all *.page.ts
 $component_data['*.module.ts'] - adds his entries in all *.module.ts
+$component_data['app.routing-module.ts'] - adds his entries in app.routing-module.ts
+$component_data['*.routing-module.ts'] - adds his entries to all *.routing-module.ts
 ```
+
+You can easily add your routes to any page of the application, or add it globally for everyone:
+```php
+$component_data['app.routing-module.ts'] = [
+	"{ path: 'network-error', loadChildren: () => import('./network-error/network-error.module').then( m => m.NetworkErrorPageModule)}",
+	"{ path: 'application-blocked', loadChildren: () => import('./application-blocked/application-blocked.module').then( m => m.ApplicationBlockedPageModule)}",
+	"{ path: 'start', loadChildren: () => import('./start/start.module').then( m => m.StartPageModule)}",
+    "{ path: 'login', loadChildren: () => import('./login/login.module').then( m => m.LoginModule)}",
+    "{ path: 'register', loadChildren: () => import('./register/register.module').then( m => m.RegisterModule)}",
+	"{path: '', redirectTo: 'start', pathMatch: 'full'}",
+];
+```
+What are the keys in the array:
+```php
+$component_data['*.component.ts'] = [
+	"import" => "",
+	"variables" => "",
+	"constructor_objects" => "",
+	"constructor" => "",
+	"ngOnInit" => "",
+	"ngOnDestroy" => "",
+	"ionViewWillEnter" => "",
+	"ionViewDidEnter" => "",
+	"ionViewWillLeave" => "",
+	"ionViewDidLeave" => "",
+	"body" => '',
+];
+```
+* import - values from here are added to the beginning of component.ts or page.ts right after the import section
+* variables - Variables are assigned, for example public may_value:ant = "here is my value";
+* constructor_objects - some like ["private myService:MyService","public myPublicService: MyPublicService"]
+* constructor - Here you can add any code that runs inside the constructor method - constructor() { ...This code will be inserted here... }
+* ngOnInit -  Here you can add any code that runs inside the ngOnInit method - ngOnInit() { ...This code will be inserted here... }
+* ngOnDestroy -  Here you can add any code that runs inside the ngOnDestroy method - ngOnDestroy() { ...This code will be inserted here... }
+* ionViewWillEnter -  Here you can add any code that runs inside the ionViewWillEnter method - ionViewWillEnter() { ...This code will be inserted here... }
+* ionViewDidEnter -  Here you can add any code that runs inside the ionViewDidEnter method - ionViewDidEnter() { ...This code will be inserted here... }
+* ionViewWillLeave -  Here you can add any code that runs inside the ionViewWillLeave method - ionViewWillLeave() { ...This code will be inserted here... }
+* ionViewDidLeave -  Here you can add any code that runs inside the ionViewDidLeave method - ionViewDidLeave() { ...This code will be inserted here... }
+* body - You can add your own method here, it will be available for use on the page.
