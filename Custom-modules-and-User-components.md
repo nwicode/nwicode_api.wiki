@@ -93,4 +93,45 @@ $code['TRANSLATION'] => [
 ```
 
 ### form.js
+When the component form is loaded, form.js is also loaded. This file contains several functions that are called when the following events occur:
+1. function component_init_form(form_data,component_data,page_data)
+```js
+function component_init_form(form_data,component_data,page_data) {
+	console.log("default_footer component_init_form fired!");
+	console.log("form_data:");
+	console.log(form_data);
+	console.log("component_data:");
+	console.log(component_data);
+	console.log("page_data:");
+	console.log(page_data);
+	
+	//set font size indicator
+	$(".font_range_value").html(form_data.font_size);
+
+}
+
+```
+All form fields, all component fields, and all page fields are passed to the function. This may be needed during the initial drawing of the form and the initial filling of the required fields. This function is requered.
+
+2. function component_data_changed(form_data,component_data,page_data) {
+```js
+function component_data_changed(form_data,component_data,page_data) {
+	console.log("default_footer component_data_changed fired!");
+	console.log("form_data:");
+	console.log(form_data);
+	console.log("component_data:");
+	console.log(component_data);
+	console.log("page_data:");
+	console.log(page_data);
+
+	//set font size indicator
+	$(".font_range_value").html(form_data.font_size);
+
+	//checkboxex
+	if ($("input[name='use_left_button']").is(':checked')) $("input[name='use_left_button']").val(1); else $("input[name='use_left_button']").val(0);
+
+}
+
+```
+This function run after every form fields change. This may be needed when displaying some values that depend on the form. All current form fields, all component fields, and all page fields are passed to the function.  This function is requered.
 
