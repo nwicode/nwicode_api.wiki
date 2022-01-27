@@ -67,3 +67,30 @@ $component_data['colors'] - colors, used in current application (this method fro
 
 also $component_data contains all data from package.json
 ```
+Each component has its own data. This data is stored in the application_page_components ((model App\Models\ApplicationPageComponent) table in the "code" field in JSON format.Before the form is shown, this data is also added to the $component_date variable.
+
+When the user clicks on the Save form, the handler collects data from all form fields, serializes it, and places it in the "code" field in the application_page_components table (model App\Models\ApplicationPageComponent) for the current component.
+
+**When the form of the component is opened, you must programmatically fill in all the fields used.Automatic filling of fields is not provided.**
+
+### How multilingual data is stored
+The form only works with string values. If you need to store multilingual values in the component, the field should look something like this:
+```sh
+<input type="hidden" name="TRANSLATIONS[en][FOOTER_TITLE]" value="some text value"  />
+<input type="hidden" name="TRANSLATIONS[en][FOOTER_BUTTON_TITLE]" value="some text value"  />
+<input type="hidden" name="TRANSLATIONS[en][FOOTER_RIGHT_BUTTON_TITLE]" value="some text value"  />
+```
+In this case, if the field name is [TRANSLATION][EN][PHRASE_KEY] before saving in the "code" field in the application_page_components table (model App\Models\ApplicationPageComponent) to will be converted to a structure:
+```php
+$code['TRANSLATION'] => [
+ [en]=> 
+   [
+     "FOOTER_TITLE" => "some text value",
+     "FOOTER_BUTTON_TITLE" => "some text value",
+     "FOOTER_RIGHT_BUTTON_TITLE" => "some text value",
+   ]     
+]
+```
+
+### form.js
+
