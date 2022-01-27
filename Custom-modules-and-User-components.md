@@ -73,6 +73,20 @@ When the user clicks on the Save form, the handler collects data from all form f
 
 **When the form of the component is opened, you must programmatically fill in all the fields used.Automatic filling of fields is not provided.**
 
+### Using the built-in dialogs for selecting icons, colors, text
+When the form is loaded, all buttons are checked for the following attributes:
+1. icon-dialog
+2. color-dialog
+3. string-dialog
+4. texts-dialog
+
+For example
+```js
+<button id="title-button" string-dialog string-values='<?php echo json_encode($rbtitle_langs)?>' class="btn btn-icon btn-warning btn-xs mr-2"><i class="fas fa-pen"></i></button>
+```
+Click on this button opened dialog for multilangual string and pass to this dialog values from 'string-values' attribute.
+After dialog closed, will be called event from form.js file.
+
 ### How multilingual data is stored
 The form only works with string values. If you need to store multilingual values in the component, the field should look something like this:
 ```sh
