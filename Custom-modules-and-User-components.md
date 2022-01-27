@@ -497,3 +497,7 @@ $component_data['*.component.ts'] = [
 
 ### **app** folder
 everything in this folder will be copied to /sources/app. Thus, if your module contains some files that need to be included and used in the application, then put them here, and include them using component_data.php
+
+## Examples
+
+You can find some modules here [https://github.com/nwicode/nwicode_api/examples](https://github.com/nwicode/nwicode_api/examples)
