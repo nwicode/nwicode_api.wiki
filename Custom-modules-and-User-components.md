@@ -246,7 +246,24 @@ These files are used to display the component in the page preview in the page li
 
 ![](https://github.com/nwicode/nwicode_api/blob/main/Screenshot_6.png?raw=true)
 
-The global variable component_date is available in the inner.php file, just like in the form.php file.
+The global variable $component_data is available in the inner.php file, just like in the form.php file.
 
 You can use the IONIK framework syntax in the file, but it should be noted that SCSS variables will not work, therefore, for the correct display of elements, it is necessary to assign them forcibly through the "style" attribute.
 
+The element must be wrapped in a custom div with an attribute containing "page_component_id" and use class "component-selectable":
+```php
+<div id="page_footer_0315" class="component-selectable" <?php if (isset($component_data['page_component_id'])) {?>component-id="<?php echo $component_data['page_component_id']?>"<?php } ?>>
+...
+</div>
+```
+When displaying a list of screens, a handler is attached to each block with this class, which will open the form of the component on click.
+
+
+### ionic.css and ionic.php
+
+These files are used when creating the application.
+
+The content from ionic.css is placed in the page_<page_id>.page.scss file of the page that uses this component. This file is allowed to use SCSS syntax.
+
+The global variable $component_data is available in the ionic.php file, just like in the form.php and inner.php file. 
+The generated content from ionic.php is placed in the page_<page_id>.page.html file of the page that uses this component.
