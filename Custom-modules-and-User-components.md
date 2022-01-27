@@ -48,3 +48,7 @@ form.php, icon.svg, inner.css, ionic.css, ionic.php, form.js - these files are n
 "app" - this directory is copied entirely into the ionic project. All files that are in this directory will be copied to the project and can be connected to it. Including the assets directory.
 
 "installs" - contains files for connecting files from the "app" folder to the project. This folder contains two files - installs.php
+
+### form.php
+This is the form that is shown in the component's settings on the canvas.
+![](https://github.com/nwicode/nwicode_api/raw/main/Screenshot_4.png)
