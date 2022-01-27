@@ -184,7 +184,7 @@ function color_selected(button, color_result) {
 }
 
 ```
-This is a mandatory feature. After closing the dialog with icons, the HTMLElement of the button and the result of the dialog are passed to this function. By examining the parameters of the HTMLElement button, you can determine which button was pressed and perform the necessary actions.
+This is a mandatory feature. After closing the dialog with colors, the HTMLElement of the button and the result of the dialog are passed to this function. By examining the parameters of the HTMLElement button, you can determine which button was pressed and perform the necessary actions.
 
 4. function icon_selected(button, icon_result)
 ```js
@@ -210,3 +210,43 @@ function icon_selected(button, icon_result) {
 }
 ```
 This is a mandatory feature. After closing the dialog with icons, the HTMLElement of the button and the result of the dialog are passed to this function. By examining the parameters of the HTMLElement button, you can determine which button was pressed and perform the necessary actions.
+
+5. function strings_inputted(button, result)
+```js
+function strings_inputted(button, result) {
+
+	if (!jQuery.isEmptyObject(result)) {
+		console.log("default_footer texts_inputted fired!");
+		console.log("button");
+		console.log(button);
+		console.log("result");
+		console.log(result);
+
+		if (button.id=="title-button") {
+			for (let lng in result) { 
+				$("input[name='TRANSLATIONS["+lng+"][FOOTER_TITLE]']").val(result[lng]);
+				$("#TRANSLATIONS_"+lng+"_FOOTER_TITLE").html(result[lng]);
+				$("#title-button").attr("string-values",JSON.stringify(result));	//redefine default values with new
+			};
+		}
+
+	}
+}
+```
+This is a mandatory feature. After closing the dialog with multilangual string, the HTMLElement of the button and the result of the dialog are passed to this function. By examining the parameters of the HTMLElement button, you can determine which button was pressed and perform the necessary actions.
+
+### icon.svg
+Icon displayed in components gallery.
+
+![](https://github.com/nwicode/nwicode_api/blob/main/Screenshot_5.png)
+
+
+### inner.css and inner.php
+These files are used to display the component in the page preview in the page list.
+
+![](https://github.com/nwicode/nwicode_api/blob/main/Screenshot_6.png?raw=true)
+
+The global variable component_date is available in the inner.php file, just like in the form.php file.
+
+You can use the IONIK framework syntax in the file, but it should be noted that SCSS variables will not work, therefore, for the correct display of elements, it is necessary to assign them forcibly through the "style" attribute.
+
