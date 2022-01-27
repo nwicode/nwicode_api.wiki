@@ -267,3 +267,164 @@ The content from ionic.css is placed in the page_<page_id>.page.scss file of the
 
 The global variable $component_data is available in the ionic.php file, just like in the form.php and inner.php file. 
 The generated content from ionic.php is placed in the page_<page_id>.page.html file of the page that uses this component.
+
+
+### INSTALLS folder
+This folder mb contais TWO files:
+1. install.php
+2. component_data.php
+
+**install.php** - This is not a required file. Contains a PHP class with predefined methods that are run at a specific moment in the application build. The class name must match the class name in pakage.json. The current model App\Models\ApplicationPageComponent is passed to the class methods.
+
+```php
+<?php
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use App\Models\Application;
+use App\Models\Application_Languages;
+use App\Models\Application_IAP;
+use App\Models\Application_Page;
+
+
+class CrashlyticsInstall
+{
+    use HasFactory;
+	
+	//run after creating app.modulete.ts and app.component.ts
+	public function afterAppModuleCreate(Application $app) {
+		echo "afterAppModuleCreate fired on " . $app->name ."\n";
+	}
+	
+	//run after copy /app folder to project
+	public function afterCopyComponentSources(Application $app) {
+		echo "afterCopySources fired on " . $app->name ."\n";
+	}
+	
+	//run after add dependencies and devdependencies to package.json
+	public function afterAddDependencies(Application $app) {
+		echo "afterAddDependencies fired on " . $app->name ."\n";
+	}
+	
+	//run after create google json file and plist.info file
+	public function afterSaveFirebaseFiles(Application $app) {
+		echo "afterSaveFirebaseFilesfired on " . $app->name ."\n";
+	}
+	
+	//run after npm install
+	public function afterInstallNpmDependencies(Application $app) {
+		echo "afterInstallNpmDependencieson " . $app->name ."\n";
+	}
+
+
+}
+```
+Using these methods, you can perform the necessary manipulations with the source. For example, to replace some value in a file:
+```php
+<?php
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use App\Models\Application;
+use App\Models\Application_Languages;
+use App\Models\Application_IAP;
+use App\Models\Application_Page;
+
+
+class OneSignalInstall
+{
+    use HasFactory;
+	
+	//change one signal ID in app.module
+	public function afterAppModuleCreate(Application $app) {
+		$app_dir_template = public_path() . '/storage/application/' . $app->id . '-'.$app->unique_string_id.'/sources/src/app/';
+		$content = file_get_contents($app_dir_template.'app.component.ts');
+		$content = str_replace("{{ONE_SIGNAL_API}}",$app->one_signal_id,$content);
+		$content = file_put_contents($app_dir_template.'app.component.ts', $content);
+		
+	}
+	
+
+	
+}
+
+```
+
+**component_data.php** - This file contains a mechanism for connecting custom services, functions, methods to the application source. This file has a predefined structure.
+Example:
+```php
+<?php
+
+/**
+	The array returns data that is inserted into the page code on the device.
+*/
+
+$component_data = [];
+
+//app.module data
+$component_data['app.module.ts'] = [
+	"import" => ["import { NgModule} from '@angular/core';","import { BrowserModule } from '@angular/platform-browser';", "import { RouteReuseStrategy } from '@angular/router';","import { IonicModule, IonicRouteStrategy } from '@ionic/angular';","import { AppComponent } from './app.component';","import { AppRoutingModule } from './app-routing.module'; ", "import { TranslateModule, TranslateLoader } from '@ngx-translate/core';", "import {FormsModule, ReactiveFormsModule} from '@angular/forms';"],
+	"declarations" => "AppComponent",
+	"entryComponents" => "",
+	"imports" => ["BrowserModule","IonicModule.forRoot()","AppRoutingModule","TranslateModule.forRoot()", "FormsModule", "ReactiveFormsModule"],
+	"providers" => "{ provide: RouteReuseStrategy, useClass: IonicRouteStrategy }",
+	"bootstrap" => "AppComponent",
+];
+
+//app.component data
+$component_data['app.component.ts'] = [
+	"import" => ["import { Component } from '@angular/core';","import { Capacitor } from '@capacitor/core';"],
+	"variables" => "",
+	"constructor_objects" => "",
+	"constructor" => "",
+	"ngOnInit" => "",
+	"ngOnDestroy" => "",
+	"ionViewWillEnter" => "",
+	"ionViewDidEnter" => "",
+	"ionViewWillLeave" => "",
+	"ionViewDidLeave" => "",
+	"body" => '',
+];
+
+
+//app.component data
+$component_data['app.routing-module.ts'] = [
+	"{ path: 'network-error', loadChildren: () => import('./network-error/network-error.module').then( m => m.NetworkErrorPageModule)}",
+	"{ path: 'application-blocked', loadChildren: () => import('./application-blocked/application-blocked.module').then( m => m.ApplicationBlockedPageModule)}",
+	"{ path: 'start', loadChildren: () => import('./start/start.module').then( m => m.StartPageModule)}",
+    "{ path: 'login', loadChildren: () => import('./login/login.module').then( m => m.LoginModule)}",
+    "{ path: 'register', loadChildren: () => import('./register/register.module').then( m => m.RegisterModule)}",
+	"{path: '', redirectTo: 'start', pathMatch: 'full'}",
+];
+
+
+//wil be added to all pages
+$component_data['*.routing-module.ts'] = [];
+
+//wil be added to all pages
+$component_data['*.module.ts'] = [
+	"import" => ["import { CommonComponent} from '../CommonComponent';"],
+	"declarations" => "",
+	"entryComponents" => "",
+	"imports" => ["CommonComponent"],
+	"providers" => "",
+	"bootstrap" => "",
+];
+
+//wil be added to all pages
+$component_data['*.component.ts'] = [
+	"import" => ["import {TranslationService} from './../_services/system/translation.service';", "import {NavigateService} from './../_services/system/navigate.service';", "import {SystemSettingsService} from './../_services/system/system-settings.service';"],
+	"variables" => "",
+	"constructor_objects" => ["public translationService: TranslationService","public navigateService: NavigateService","public systemSettingsService: SystemSettingsService"],
+	"constructor" => "",
+	"ngOnInit" => "",
+	"ngOnDestroy" => "",
+	"ionViewWillEnter" => "",
+	"ionViewDidEnter" => "",
+	"ionViewWillLeave" => "",
+	"ionViewDidLeave" => "",
+	"body" => '',
+];
+
+?>
+```
