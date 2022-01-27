@@ -428,3 +428,28 @@ $component_data['*.component.ts'] = [
 
 ?>
 ```
+
+How is the process of connecting modules to the application:
+```php
+//app.module data
+$component_data['app.module.ts'] = [
+	"import" => ["import { GlobalErrorHandlerService } from './_services/crashlytics';","import { ErrorHandler } from '@angular/core';"],
+,
+	"declarations" => "",
+	"entryComponents" => "",
+	"imports" => "",
+	"imports_after" => "",
+	"providers" => "",
+	"bootstrap" => "",
+];
+```
+This entry modifies the app.module.ts file - 
+![https://github.com/nwicode/nwicode_api/blob/main/Screenshot_7.png](https://github.com/nwicode/nwicode_api/blob/main/Screenshot_7.png)
+
+Similarly, there is a connection to the app.component.ts. Matching entries by key from the array are placed in a specific section in the file.
+```php
+$component_data['app.module.ts'] - adds his entries in app.module.ts
+$component_data['app.component.ts'] - adds his entries in app.component.ts
+$component_data['*.component.ts'] - adds his entries in all *.page.ts
+$component_data['*.module.ts'] - adds his entries in all *.module.ts
+```
