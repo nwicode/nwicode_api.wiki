@@ -483,14 +483,17 @@ $component_data['*.component.ts'] = [
 	"body" => '',
 ];
 ```
-* import - values from here are added to the beginning of component.ts or page.ts right after the import section
-* variables - Variables are assigned, for example public may_value:ant = "here is my value";
-* constructor_objects - some like ["private myService:MyService","public myPublicService: MyPublicService"]
-* constructor - Here you can add any code that runs inside the constructor method - constructor() { ...This code will be inserted here... }
-* ngOnInit -  Here you can add any code that runs inside the ngOnInit method - ngOnInit() { ...This code will be inserted here... }
-* ngOnDestroy -  Here you can add any code that runs inside the ngOnDestroy method - ngOnDestroy() { ...This code will be inserted here... }
-* ionViewWillEnter -  Here you can add any code that runs inside the ionViewWillEnter method - ionViewWillEnter() { ...This code will be inserted here... }
-* ionViewDidEnter -  Here you can add any code that runs inside the ionViewDidEnter method - ionViewDidEnter() { ...This code will be inserted here... }
-* ionViewWillLeave -  Here you can add any code that runs inside the ionViewWillLeave method - ionViewWillLeave() { ...This code will be inserted here... }
-* ionViewDidLeave -  Here you can add any code that runs inside the ionViewDidLeave method - ionViewDidLeave() { ...This code will be inserted here... }
-* body - You can add your own method here, it will be available for use on the page.
+* **import **- values from here are added to the beginning of component.ts or page.ts right after the import section
+* **variables **- Variables are assigned, for example public may_value:ant = "here is my value";
+* **constructor_objects **- some like ["private myService:MyService","public myPublicService: MyPublicService"]
+* **constructor **- Here you can add any code that runs inside the constructor method - constructor() { ...This code will be inserted here... }
+* **ngOnInit **-  Here you can add any code that runs inside the ngOnInit method - ngOnInit() { ...This code will be inserted here... }
+* **ngOnDestroy **-  Here you can add any code that runs inside the ngOnDestroy method - ngOnDestroy() { ...This code will be inserted here... }
+* **ionViewWillEnter **-  Here you can add any code that runs inside the ionViewWillEnter method - ionViewWillEnter() { ...This code will be inserted here... }
+* **ionViewDidEnter **-  Here you can add any code that runs inside the ionViewDidEnter method - ionViewDidEnter() { ...This code will be inserted here... }
+* **ionViewWillLeave **-  Here you can add any code that runs inside the ionViewWillLeave method - ionViewWillLeave() { ...This code will be inserted here... }
+* **ionViewDidLeave **-  Here you can add any code that runs inside the ionViewDidLeave method - ionViewDidLeave() { ...This code will be inserted here... }
+* **body **- You can add your own method here, it will be available for use on the page.
+
+### **app** folder
+everything in this folder will be copied to /sources/app. Thus, if your module contains some files that need to be included and used in the application, then put them here, and include them using component_data.php
