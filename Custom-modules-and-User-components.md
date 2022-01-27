@@ -52,3 +52,7 @@ form.php, icon.svg, inner.css, ionic.css, ionic.php, form.js - these files are n
 ### form.php
 This is the form that is shown in the component's settings on the canvas.
 ![](https://github.com/nwicode/nwicode_api/raw/main/Screenshot_4.png)
+
+The global variable component_data is available in this file. This is an associative array containing component parameters and data about the application and the current page.
+Fields present in component_data:
+`$component_data['app_id'] - application id`
