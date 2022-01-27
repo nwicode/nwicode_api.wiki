@@ -105,6 +105,20 @@ $code['TRANSLATION'] => [
    ]     
 ]
 ```
+### Use javascript handlers and JQUERY
+You can add any onclick events to buttons and process them in the form.js file. You can add any on-click events to buttons, and process them in the form.js file. Events must be added with the classic "vanilla" method, but jQuery syntax can be used inside the method.
+```js
+<button id="rb-icon-clear" onclick="clearrightIcon()" class="btn btn-icon btn-danger btn-xs mr-2"><i class="fas fa-times"></i></button>
+```
+form.js:
+```js
+function clearLeftIcon() {
+	$("#left_button_icon").val("");
+	$("#left_button_icon_2").attr("name","-");
+	event.preventDefault();
+	return false;
+}
+```
 
 ### form.js
 When the component form is loaded, form.js is also loaded. This file contains several functions that are called when the following events occur:
@@ -149,3 +163,50 @@ function component_data_changed(form_data,component_data,page_data) {
 ```
 This function run after every form fields change. This may be needed when displaying some values that depend on the form. All current form fields, all component fields, and all page fields are passed to the function.  This function is requered.
 
+3. function color_selected(button, color_result)
+```js
+function color_selected(button, color_result) {
+
+	if (!jQuery.isEmptyObject(color_result)) {
+		console.log("default_footer color_selected fired!");
+		console.log("button");
+		console.log(button);
+		console.log("color_result");
+		console.log(color_result);
+		
+		//if background-color-button clicked
+		if (button.id=="background-color-button") {
+			$("#background-color-block .color-block").css('background-color', color_result.color_value);
+			$("#background-color-block input[name='background_color']").val(color_result.color_name);
+		}		
+
+	}
+}
+
+```
+This is a mandatory feature. After closing the dialog with icons, the HTMLElement of the button and the result of the dialog are passed to this function. By examining the parameters of the HTMLElement button, you can determine which button was pressed and perform the necessary actions.
+
+4. function icon_selected(button, icon_result)
+```js
+function icon_selected(button, icon_result) {
+	
+		if (!jQuery.isEmptyObject(icon_result)) {
+		console.log("default_footer icon_selected fired!");
+		console.log("button");
+		console.log(button);
+		console.log("icon_result");
+		console.log(icon_result);
+
+		if (button.id=="lb-icon-button") {
+			$("#left_button_icon").val(icon_result);
+			$("#left_button_icon_2").attr("name",icon_result);
+		}
+
+		if (button.id=="rb-icon-button") {
+			$("#right_button_icon").val(icon_result);
+			$("#right_button_icon_2").attr("name",icon_result);
+		}
+	}
+}
+```
+This is a mandatory feature. After closing the dialog with icons, the HTMLElement of the button and the result of the dialog are passed to this function. By examining the parameters of the HTMLElement button, you can determine which button was pressed and perform the necessary actions.
