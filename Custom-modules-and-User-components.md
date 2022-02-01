@@ -45,6 +45,39 @@ The structure of any module looks like this:
 
 form.php, icon.svg, inner.css, ionic.css, ionic.php, form.js - these files are needed only for components and modules used in the constructor.
 
+**Additionally, the folder may contain the file default_value.php.** This file contains the data that is placed in the table when the component is placed on the form.
+```php
+<?php
+
+    /**
+     * Default values for module
+     * used for fill component data filed after drop to pagcard
+     */
+
+     $default_values['code']['font_size'] = "15";
+     $default_values['code']['text_align'] = "center";
+     $default_values['code']['background_color'] = "--ion-color-primary";
+     $default_values['code']['text_color'] = "--ion-color-light";
+     $default_values['code']['left_button_color'] = "--ion-color-primary";
+     $default_values['code']['left_button_color_value'] = "f4f5f8";
+     $default_values['code']['left_button_text_color'] = "--ion-color-light";
+     $default_values['code']['left_button_text_color_value'] = "#f4f5f8";
+     $default_values['code']['left_button_icon'] = "add-outline";
+     $default_values['code']['left_button_icon_color'] = "--ion-color-light";
+     $default_values['code']['left_button_icon_color_value'] = "#f4f5f8";
+     $default_values['code']['left_button_action'] = "-";
+     $default_values['code']['left_button_type'] = "solid";
+     $default_values['code']['left_button_border_radius'] = "5";
+     $default_values['code']['TRANSLATIONS']['ru']['FOOTER_LB_TITLE'] = "Click";
+     $default_values['code']['TRANSLATIONS']['en']['FOOTER_LB_TITLE'] = "Click";
+
+     //element height and width(for calcualte positions)
+     $default_values['width']=100;
+     $default_values['height']=36;
+
+?>
+```
+
 "app" - this directory is copied entirely into the ionic project. All files that are in this directory will be copied to the project and can be connected to it. Including the assets directory.
 
 "installs" - contains files for connecting files from the "app" folder to the project. This folder contains two files - installs.php
@@ -252,11 +285,20 @@ You can use the IONIK framework syntax in the file, but it should be noted that 
 
 The element must be wrapped in a custom div with an attribute containing "page_component_id" and use class "component-selectable":
 ```php
-<div id="page_footer_0315" class="component-selectable" <?php if (isset($component_data['page_component_id'])) {?>component-id="<?php echo $component_data['page_component_id']?>"<?php } ?>>
+<div 
+style="left: <?php echo $component_data['component']['x0']?>px; top: <?php echo $component_data['component']['y0']?>px; height: <?php echo $component_data['component']['height']?>px; width: <?php echo $component_data['component']['width']?>px;"
+class="component-resizeble component-draggable component_inner_wrapper"
+id="page_element_0315" class="component-selectable" <?php if (isset($component_data['page_component_id'])) {?>component-id="<?php echo $component_data['page_component_id']?>"<?php } ?>>
 ...
 </div>
 ```
 When displaying a list of screens, a handler is attached to each block with this class, which will open the form of the component on click.
+The component must be wrapped in a block with a class **component_inner_wrapper**.
+
+Addtionaly, if needet, add to wrapper these classes:
+1. **component-resizeble** - if component resizeble by X
+3. **component-resizeble-hv** - if component resizeble by X and Y
+3. **component-draggable** - if component draggable
 
 
 ### ionic.css and ionic.php
