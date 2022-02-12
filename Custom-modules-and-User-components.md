@@ -18,6 +18,7 @@ Each module contains its own description in the file "package.json":
     "release": "11.12.2021",
     "component": false,
     "free_to_distribute": true,
+    "card_design": true,
     "run_command": [
       "npm install @capacitor-community/firebase-crashlytics"  
     ],
@@ -37,6 +38,7 @@ Each module contains its own description in the file "package.json":
 - release - Module last release date
 - run_command - These commands will be executed in the shell before building the application. Commands can deliver additional packets, write variable values, or perform other manipulations.
 - dependecies and devDependencies - Additional dependencies used by the module, which must be specified in package.json file.
+- card_design - if true, then the "Card Design" tab appears in the component editing panel, in which you can get settings for using them in the ion-card component.
 
 ## Module files
 The structure of any module looks like this:
@@ -273,6 +275,35 @@ Icon displayed in components gallery.
 
 ![](https://github.com/nwicode/nwicode_api/blob/main/Screenshot_5.png)
 
+### Card design
+If this option is enabled in the package.json, then a separate tab appears in the component settings to configure the element of the ion-card type, which will serve as a wrapper. The developer himself must make the necessary settings for the module and add the ion-card to his module.
+
+It should be noted that there is transparency in the module settings, so to use it instead of the color attribute, you need to calculate the HEX value of the color and add an alpha channel to it, and then use the resulting value in the "style" --background.
+```php
+<?php if ($component_data['component']['use_card']==1) { ?>
+		<ion-card style="
+		border-style: solid; 
+		padding: <?php echo $component_data['component']['card_padding_top']?>px  <?php echo $component_data['component']['card_padding_left']?>px; 
+		left: <?php echo $component_data['component']['x0']?>px; top: <?php echo $component_data['component']['y0']?>px; 
+		height: <?php echo $component_data['component']['height']?>px; width: <?php echo $component_data['component']['width']?>px;  
+		--background: <?php echo $card_background_color_value?><?php echo dechex(255/100*$component_data['component']['card_opacity'])?>; 
+		border-color: <?php echo $card_border_color_value?>; 
+		border-width: <?php echo $component_data['component']['card_border_width'];?>px; 
+		border-radius: <?php echo $component_data['component']['card_border_radius'];?>px;
+		-webkit-box-shadow: <?php echo $component_data['component']['card_shadow'];?>;
+		box-shadow: <?php echo $component_data['component']['card_shadow'];?>;
+		
+		" id="simple_text_<?php echo $component_data['page_component_id']?>" class="component-resizeble-hv component-draggable component_inner_wrapper <?php echo $component_data['component']['css_class']?>" <?php if (isset($component_data['page_component_id'])) {?>component-id="<?php echo $component_data['page_component_id']?>"<?php } ?>>
+		<?php echo $text ;?>
+		</ion-card>
+<?php }else {?>
+	<div 
+	style="left: <?php echo $component_data['component']['x0']?>px; top: <?php echo $component_data['component']['y0']?>px; height: <?php echo $component_data['component']['height']?>px; width: <?php echo $component_data['component']['width']?>px; " 
+	id="simple_text_<?php echo $component_data['page_component_id']?>" class="component-resizeble-hv component-draggable component_inner_wrapper <?php echo $component_data['component']['css_class']?>" <?php if (isset($component_data['page_component_id'])) {?>component-id="<?php echo $component_data['page_component_id']?>"<?php } ?>>
+		<?php echo $text ;?>
+	</div>
+<?php }?>
+```
 
 ### inner.css and inner.php
 These files are used to display the component in the page preview in the page list.
