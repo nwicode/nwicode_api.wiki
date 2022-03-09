@@ -45,7 +45,7 @@ The structure of any module looks like this:
 
 ![](https://github.com/nwicode/nwicode_api/blob/main/Screenshot_3.png)
 
-form.php, icon.svg, inner.css, ionic.css, ionic.php, form.js - these files are needed only for components and modules used in the constructor.
+form.php, icon.svg, inner.css, ionic.css, ionic.php, form.js, preview.php - these files are needed only for components and modules used in the constructor.
 
 **Additionally, the folder may contain the file default_value.php.** This file contains the data that is placed in the table when the component is placed on the form.
 ```php
@@ -154,6 +154,15 @@ function clearLeftIcon() {
 	return false;
 }
 ```
+### Tabs in form
+
+If the component contains a lot of settings, it will be correct to use the division into tabs. In this case, an accordion type dropdown will be created for each tab. Each tab has contatin filled "name" attribute - name wil be show in accordion title. You can view example in list_row component.
+```html
+<form-tab name="Item settings">
+... form html.
+</form-tab>
+```
+
 
 ### form.js
 When the component form is loaded, form.js is also loaded. This file contains several functions that are called when the following events occur:
@@ -341,6 +350,10 @@ The content from ionic.css is placed in the page_<page_id>.page.scss file of the
 The global variable $component_data is available in the ionic.php file, just like in the form.php and inner.php file. 
 The generated content from ionic.php is placed in the page_<page_id>.page.html file of the page that uses this component.
 
+### preview.php
+
+This file use in preview mode. Preview mode doesn't support angualar code, but full supporting IONIC UI html. 
+The global variable $component_data is available in the preview.php file, just like in the form.php and inner.php file. 
 
 ### INSTALLS folder
 This folder mb contais TWO files:
