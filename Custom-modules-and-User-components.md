@@ -43,9 +43,9 @@ Each module contains its own description in the file "package.json":
 ## Module files
 The structure of any module looks like this:
 
-![](https://github.com/nwicode/nwicode_api/blob/main/Screenshot_3.png)
+![](https://github.com/nwicode/nwicode_api/raw/main/Screenshot_3.png)
 
-form.php, icon.svg, inner.css, ionic.css, ionic.php, form.js, preview.php - these files are needed only for components and modules used in the constructor.
+form.php, icon.svg, inner.css, ionic.css, ionic.php, form.js, preview.php, preview_js.php - these files are needed only for components and modules used in the constructor. 
 
 **Additionally, the folder may contain the file default_value.php.** This file contains the data that is placed in the table when the component is placed on the form.
 ```php
@@ -81,6 +81,10 @@ form.php, icon.svg, inner.css, ionic.css, ionic.php, form.js, preview.php - thes
 ```
 
 "app" - this directory is copied entirely into the ionic project. All files that are in this directory will be copied to the project and can be connected to it. Including the assets directory.
+
+"preview" - this directory is copied entirely into the preview folder. All files that are in this directory will be copied to the preview folder and can be connected to preview controller. Preview does not support Angular2 and older, but does support AngularJS. If any files in this folder have a .js extension, those files will be automatically linked to the index file in the preview and also automatically linked to the main controller:
+
+![](https://github.com/nwicode/nwicode_api/raw/main/Screenshot_8.png)
 
 "installs" - contains files for connecting files from the "app" folder to the project. This folder contains two files - installs.php
 
@@ -352,8 +356,15 @@ The generated content from ionic.php is placed in the page_<page_id>.page.html f
 
 ### preview.php
 
-This file use in preview mode. Preview mode doesn't support angualar code, but full supporting IONIC UI html. 
+This file use in preview mode. Preview mode doesn't support Angualar>=2 code, but full supporting IONIC UI html and AngularJS framework. 
 The global variable $component_data is available in the preview.php file, just like in the form.php and inner.php file. 
+If this file does not exist, then inner.php will be shown instead. But we recommend making a separate preview file of the component. It is very easy to adapt from ionic.php - usually it is enough just to replace Angular directives with their counterparts in AngularJS
+
+### preview_js.php
+
+This file is used only for previews. All the same variables are available in it as in inner.php and in ionic.php and in preview.php.
+Everything that is output in this file will be output inside the main controller:
+![](https://github.com/nwicode/nwicode_api/raw/main/Screenshot_9.png)
 
 ### INSTALLS folder
 This folder mb contais TWO files:
